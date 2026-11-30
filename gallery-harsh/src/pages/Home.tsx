@@ -51,7 +51,7 @@ export function Home() {
           <img
             src="/images/hero.jpg"
             alt="کاسهٔ سرامیکی دست‌ساز و گلدان سنگی با شاخه‌های خشک در نور گرم صبح"
-            fetchPriority="high"
+            {...{ fetchpriority: 'high' }}
           />
         </div>
         <div className="hero__scrim" aria-hidden="true" />
