@@ -26,6 +26,10 @@ npm run build      # type-check + production build into dist/
 npm run typecheck
 ```
 
+In the Base44 sandbox the dev server is started by Compose. `vite.config.ts` adds
+the preview host allowlist and HTTPS HMR settings only when `BASE44_PREVIEW_MODE=1`;
+with the flag unset, Vite's defaults apply unchanged.
+
 ## Structure
 
 ```
@@ -57,6 +61,12 @@ and matches articles, collections and objects.
 
 Editorial still-life and interior photography in warm beige/stone tones, stored in
 `public/images/`. Each section uses a distinct photograph.
+
+The hero and about photographs are hand-thrown ceramic still lifes by
+[Amy Harrison](https://unsplash.com/@amy_harrison) on Unsplash (Unsplash License);
+the remaining frames are curated editorial still lifes and interiors in the same
+warm, neutral direction. Keep new imagery inside that palette — stone, clay,
+linen, plaster, natural daylight — and avoid saturated colour.
 
 ## Notes
 

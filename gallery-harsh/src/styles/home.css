@@ -8,9 +8,9 @@
 .hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: min(92vh, 760px);
-  padding-block: 8.5rem clamp(3rem, 6vw, 5rem);
+  align-items: center;
+  height: clamp(400px, 40vw, 480px);
+  margin-top: clamp(4.5rem, 7vw, 5.75rem);
   overflow: hidden;
   background: var(--stone);
 }
@@ -24,21 +24,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 28% 50%;
+  object-position: 18% 50%;
 }
 
-.hero__scrim {
+/* A flat paper field behind the Persian headline: the photograph stays sharp
+   on the composition side, exactly as in the editorial reference. */
+.hero__veil {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-      to left,
-      var(--paper) 0%,
-      rgba(245, 244, 242, 0.95) 16%,
-      rgba(245, 244, 242, 0.72) 30%,
-      rgba(245, 244, 242, 0.2) 50%,
-      rgba(245, 244, 242, 0) 66%
-    ),
-    linear-gradient(to top, rgba(245, 244, 242, 0.42), rgba(245, 244, 242, 0) 28%);
+    to left,
+    var(--paper) 0%,
+    var(--paper) 36%,
+    rgba(245, 244, 242, 0.94) 45%,
+    rgba(245, 244, 242, 0.5) 54%,
+    rgba(245, 244, 242, 0) 66%
+  );
 }
 
 .hero__inner {
@@ -49,80 +50,42 @@
 }
 
 .hero__content {
-  max-width: 40rem;
+  max-width: 33rem;
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .hero__title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 5.1vw, 4.4rem);
-  line-height: 1.46;
+  font-size: clamp(2.15rem, 3.7vw, 3.35rem);
+  line-height: 1.6;
   color: var(--umber);
-  margin-block: 1.5rem 1.75rem;
+  margin-block: 0.9rem 1.1rem;
 }
 
 .hero__sub {
-  max-width: 34ch;
-  font-size: clamp(1rem, 1.15vw, 1.12rem);
-  line-height: 2;
+  max-width: 30ch;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  line-height: 1.95;
   color: var(--ink-soft);
 }
 
 .hero__sub + .hero__sub {
-  margin-top: 0.85rem;
+  margin-top: 0.7rem;
   color: var(--earth);
-  font-size: 0.98rem;
+  font-size: 0.93rem;
 }
 
 .hero__actions {
-  margin-top: 2.25rem;
+  margin-top: 1.75rem;
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .hero__note {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--taupe);
-}
-
-.hero__foot {
-  position: absolute;
-  inset-inline: var(--gutter);
-  bottom: clamp(1.5rem, 3vw, 2.25rem);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  font-size: 0.74rem;
-  color: var(--taupe);
-  pointer-events: none;
-}
-
-.hero__scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.hero__scroll::after {
-  content: '';
-  width: 1px;
-  height: 2.6rem;
-  background: linear-gradient(to bottom, var(--silt), transparent);
-  animation: scrollHint 2.6s var(--ease) infinite;
-  transform-origin: top;
-}
-
-@keyframes scrollHint {
-  0%,
-  100% {
-    transform: scaleY(0.4);
-    opacity: 0.4;
-  }
-  45% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
 }
 
 /* ---------- numbered stories ---------- */
@@ -160,11 +123,11 @@
 }
 
 .story__title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
-  line-height: 1.6;
-  margin-bottom: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
 }
 
 .story__body {
@@ -228,8 +191,9 @@
 }
 
 .object__media {
-  background: var(--paper);
+  background: var(--stone);
   aspect-ratio: 1 / 1;
+  padding: clamp(0.55rem, 1vw, 0.9rem);
 }
 
 .object__name {
@@ -256,11 +220,11 @@
 
 .banner {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: clamp(420px, 62vh, 620px);
+  display: flex;
+  align-items: center;
+  min-height: clamp(420px, 58vh, 580px);
   overflow: hidden;
-  text-align: center;
+  background: var(--stone);
 }
 
 .banner__media {
@@ -272,33 +236,39 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 22% 50%;
 }
 
 .banner__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(245, 244, 242, 0.66) 0%,
-    rgba(245, 244, 242, 0.5) 45%,
-    rgba(245, 244, 242, 0.28) 100%
+  background: linear-gradient(
+    to left,
+    rgba(245, 244, 242, 0.97) 0%,
+    rgba(245, 244, 242, 0.9) 32%,
+    rgba(245, 244, 242, 0.42) 54%,
+    rgba(245, 244, 242, 0) 76%
   );
 }
 
 .banner__content {
   position: relative;
-  max-width: 32rem;
-  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
   display: grid;
-  gap: 1.1rem;
-  justify-items: center;
+  gap: 1rem;
+  justify-items: start;
+  text-align: start;
 }
 
 .banner__title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2rem, 3.6vw, 3.1rem);
-  line-height: 1.5;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.6;
 }
 
 .banner__text {
@@ -326,16 +296,30 @@
 }
 
 .journal__feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  align-items: center;
-  gap: clamp(1.75rem, 4vw, 4rem);
   padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
   border-bottom: 1px solid var(--line-soft);
 }
 
+/* The featured story sets the photograph beside its text instead of stacking. */
+.journal__feature .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  column-gap: clamp(1.75rem, 4vw, 4rem);
+  row-gap: 0.8rem;
+  align-items: center;
+}
+
 .journal__feature .card__media {
+  grid-column: 1;
+  grid-row: 1 / span 4;
   aspect-ratio: 16 / 10;
+}
+
+.journal__feature .meta,
+.journal__feature .card__title,
+.journal__feature .card__excerpt,
+.journal__feature .card__link {
+  grid-column: 2;
 }
 
 .journal__feature .card__title {
@@ -405,7 +389,7 @@
 }
 
 .about__media img {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
 }
 
 .about__content {
@@ -629,25 +613,58 @@
 
 @media (max-width: 900px) {
   .hero {
-    min-height: min(88vh, 680px);
+    display: block;
+    height: auto;
+    margin-top: clamp(4.25rem, 11vw, 5rem);
+    background: var(--paper);
   }
 
-  .hero__scrim {
+  .hero__media {
+    position: relative;
+    height: clamp(230px, 44vw, 330px);
+  }
+
+  .hero__veil {
+    display: none;
+  }
+
+  .hero__inner {
+    padding-block: clamp(1.75rem, 5vw, 2.75rem) 0;
+  }
+
+  .hero__content {
+    max-width: 36rem;
+    padding-block: 0;
+  }
+
+  .banner {
+    align-items: flex-end;
+    min-height: clamp(400px, 70vh, 520px);
+  }
+
+  .banner__scrim {
     background: linear-gradient(
-        to left,
-        var(--paper) 0%,
-        rgba(245, 244, 242, 0.97) 34%,
-        rgba(245, 244, 242, 0.7) 58%,
-        rgba(245, 244, 242, 0.2) 100%
-      ),
-      linear-gradient(to top, rgba(245, 244, 242, 0.6), rgba(245, 244, 242, 0) 40%);
+      to top,
+      rgba(245, 244, 242, 0.97) 0%,
+      rgba(245, 244, 242, 0.86) 38%,
+      rgba(245, 244, 242, 0.18) 68%,
+      rgba(245, 244, 242, 0) 88%
+    );
   }
 
   .story,
-  .about__inner,
-  .journal__feature {
+  .about__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .journal__feature .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal__feature .card__media {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .story__media {
@@ -681,18 +698,13 @@
 }
 
 @media (max-width: 620px) {
-  .hero {
-    min-height: 84vh;
-    padding-block: 7rem 4.5rem;
-  }
-
-  .hero__media img {
-    object-position: 34% 50%;
+  .hero__media {
+    height: clamp(210px, 56vw, 290px);
   }
 
   .hero__title {
-    font-size: clamp(2.1rem, 8.6vw, 2.8rem);
-    line-height: 1.55;
+    font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+    line-height: 1.65;
   }
 
   .hero__actions {
@@ -701,23 +713,11 @@
     gap: 1rem;
   }
 
-  .hero__foot {
-    display: none;
-  }
-
   .objects__rail {
     grid-auto-columns: 74%;
   }
 
   .objects__head {
     align-items: flex-start;
-  }
-
-  .banner {
-    min-height: 74vh;
-  }
-
-  .banner__content {
-    padding: 1.5rem 1.25rem;
   }
 }

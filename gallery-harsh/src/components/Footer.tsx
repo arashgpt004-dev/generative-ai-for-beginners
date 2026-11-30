@@ -40,7 +40,7 @@ export function Footer() {
           </div>
 
           <span>تمامی حقوق این وب‌سایت محفوظ است.</span>
-          <span>© ۱۴۰۴ گالری هارش</span>
+          <span>© ۱۴۰۵ گالری هارش</span>
         </div>
       </div>
     </footer>

@@ -174,10 +174,10 @@ ul {
 }
 
 .h2 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.65rem, 2.9vw, 2.5rem);
-  line-height: 1.55;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.65;
   color: var(--umber);
 }
 

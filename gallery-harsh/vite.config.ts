@@ -1,13 +1,20 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// The sandbox preview reaches the dev server through a proxied host, so the
-// allowed hosts are derived from the Base44 environment variables when they
-// are present. Outside the sandbox the list stays empty (Vite default).
-const previewHosts = [
-  process.env.BASE44_PUBLIC_HOST_SUFFIX && `3000-${process.env.BASE44_PUBLIC_HOST_SUFFIX}`,
-  process.env.BASE44_SANDBOX_HOST_DOMAIN && `.${process.env.BASE44_SANDBOX_HOST_DOMAIN}`,
-].filter(Boolean) as string[]
+// The Base44 sandbox serves the preview through a public proxied host, which the
+// Vite dev server's host check rejects. Allow that host family only when the
+// platform preview flag is set; plain local development keeps Vite's defaults.
+const previewMode = process.env.BASE44_PREVIEW_MODE === '1'
+const publicSuffix = process.env.BASE44_PUBLIC_HOST_SUFFIX || ''
+// The preview host is "<port>-<suffix>", so the wildcard has to cover the
+// suffix's parent domain rather than the suffix itself.
+const publicParent = publicSuffix.split('.').slice(-2).join('.')
+const previewHosts = previewMode
+  ? [
+      publicParent && `.${publicParent}`,
+      process.env.BASE44_SANDBOX_HOST_DOMAIN && `.${process.env.BASE44_SANDBOX_HOST_DOMAIN}`,
+    ].filter((host): host is string => Boolean(host))
+  : []
 
 export default defineConfig({
   plugins: [react()],
@@ -15,7 +22,11 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 3000,
     strictPort: true,
-    allowedHosts: previewHosts.length > 0 ? previewHosts : undefined,
-    watch: process.env.BASE44_PREVIEW_MODE === '1' ? { usePolling: true, interval: 300 } : undefined,
+    ...(previewHosts.length > 0
+      ? {
+          allowedHosts: ['.localhost', ...previewHosts],
+          hmr: { protocol: 'wss', clientPort: 443 },
+        }
+      : {}),
   },
 })

@@ -50,11 +50,11 @@ export function Home() {
         <div className="hero__media">
           <img
             src="/images/hero.jpg"
-            alt="کاسهٔ سرامیکی دست‌ساز و گلدان سنگی با شاخه‌های خشک در نور گرم صبح"
+            alt="کاسه‌های سرامیکی دست‌ساز با لعاب کرم روی میز چوبی، در نور گرم روز"
             {...{ fetchpriority: 'high' }}
           />
         </div>
-        <div className="hero__scrim" aria-hidden="true" />
+        <div className="hero__veil" aria-hidden="true" />
 
         <div className="shell hero__inner">
           <div className="hero__content">
@@ -69,14 +69,9 @@ export function Home() {
               <Link to="/collections" className="btn">
                 کشف دنیای ما
               </Link>
-              <span className="hero__note">مجموعهٔ پاییز ۱۴۰۴</span>
+              <span className="hero__note">گزیدهٔ پاییز ۱۴۰۵</span>
             </div>
           </div>
-        </div>
-
-        <div className="hero__foot" aria-hidden="true">
-          <span>هارش — هنر زیباتر زندگی کردن</span>
-          <span className="hero__scroll">اسکرول کنید</span>
         </div>
       </section>
 
@@ -217,14 +212,6 @@ export function Home() {
 
       <section className="about" aria-labelledby="about-title">
         <div className="shell about__inner">
-          <Reveal className="about__media frame frame--zoom">
-            <img
-              src="/images/about.jpg"
-              alt="اشیای سرامیکی دست‌ساز و شاخه‌های خشک در فضایی آرام"
-              loading="lazy"
-            />
-          </Reveal>
-
           <Reveal className="about__content" delay={1}>
             <span className="eyebrow">درباره ما</span>
             <h2 id="about-title" className="h2">
@@ -238,6 +225,14 @@ export function Home() {
             <Link to="/philosophy" className="btn">
               بیشتر درباره ما
             </Link>
+          </Reveal>
+
+          <Reveal className="about__media frame frame--zoom" delay={2}>
+            <img
+              src="/images/about.jpg"
+              alt="کاسه‌های سرامیکی دست‌ساز با لبه‌های نامنظم و لعاب کرم"
+              loading="lazy"
+            />
           </Reveal>
         </div>
       </section>
